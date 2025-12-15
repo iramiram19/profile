@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="portfolio.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sen&display=swap" rel="stylesheet">
+    <title>My Portfolio</title>
+</head>
+
+<body>
+    <nav class="dashboard">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="biodata.html">Biodata</a></li>
+            <li><a href="portfolio.html" class="active-nav">Portfolio</a></li>
+            <li><a href="video.html">Video</a></li>
+            <li><a href="comments.html">Comments</a></li>
+        </ul>
+    </nav>
+
+    <div class="portfolio-container">
+        <h2 class="page-title">🚀 My Projects & Creations</h2> 
+
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="hb1.png" alt="Hospital Reservation System Screenshot">
+                </div>
+                <div class="project-details">
+                    <h3>Hospital Reservation System</h3>
+                    <p class="project-tag">Web Development</p>
+                    <p>A web-based system designed to streamline patient appointments and doctor scheduling, improving hospital efficiency.</p>
+                    <a href="#modal-hospital" class="project-link">View Project &rarr;</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="rb2.jpg" alt="UMS Room Booking System Screenshot">
+                </div>
+                <div class="project-details">
+                    <h3>UMS Room Booking System</h3>
+                    <p class="project-tag">UI/UX Design, Programming</p>
+                    <p>A user-friendly platform for university students and staff to check availability and reserve campus rooms and facilities.</p>
+                    <a href="#modal-ums" class="project-link">View Project &rarr;</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-image-container">
+                    <img src="ct1.png" alt="Cinema Ticketing System Screenshot">
+                </div>
+                <div class="project-details">
+                    <h3>Cinema Ticketing System</h3>
+                    <p class="project-tag">Python, Simulation</p>
+                    <p>A simulated ticketing application focusing on backend logic for seat selection, pricing, and purchase confirmation.</p>
+                    <a href="#modal-cinema" class="project-link">View Project &rarr;</a>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="animation-showcase">
+            <h2 class="animation-title">Adobe Animate Showcase</h2>
+            <div class="animation-embed">
+                <object id="EdgeID" type="text/html" width="887" height="575" data-dw-widget="edge" data="Untitled-3/Assets/Untitled-3.html">
+                </object>
+            </div>
+        </div>
+        
+        <div class="events-section">
+            <h2 class="section-title">🎓 University Events</h2>
+            <div class="events-grid">
+                <img src="E1.jpg" alt="University Event 1">
+				<img src="E2.jpg" alt="University Event 2">
+                <img src="E3.jpg" alt="University Event 3">
+                <img src="e4.jpg" alt="University Event 4">
+                <img src="e5.jpg" alt="University Event 5">
+                <img src="e6.jpg" alt="University Event 6">
+                <img src="e7.jpg" alt="University Event 7">
+        </div>
+        </div>
+    
+    <div id="modal-hospital" class="lightbox-modal">
+        <div class="modal-content">
+            <a href="#_" class="modal-close">&times;</a>
+            <h3>Hospital Reservation System - Gallery</h3>
+            <div class="modal-gallery">
+                <img src="hb1.png" alt="Screen 1">
+                <img src="hb2.png" alt="Screen 2">
+                <img src="hb3.png" alt="Screen 3">
+                <img src="hb4.png" alt="Screen 4">
+                <img src="hb5.png" alt="Screen 5">
+            </div>
+            <p>Hospital Reservation System</p>
+        </div>
+    </div>
+
+    <div id="modal-ums" class="lightbox-modal">
+        <div class="modal-content">
+            <a href="#_" class="modal-close">&times;</a>
+            <h3>UMS Room Booking System - Gallery</h3>
+            <div class="modal-gallery">
+                <img src="rb1.jpg" alt="Screen 1">
+                <img src="rb2.jpg" alt="Screen 2">
+                <img src="rb3.jpg" alt="Screen 3">
+                <img src="rb4.jpg" alt="Screen 4">
+                <img src="rb5.jpg" alt="Screen 5">
+            </div>
+            <p>room booking for ums</p>
+        </div>
+    </div>
+    
+    <div id="modal-cinema" class="lightbox-modal">
+        <div class="modal-content">
+            <a href="#_" class="modal-close">&times;</a>
+            <h3>Cinema Ticketing System - Gallery</h3>
+            <div class="modal-gallery">
+                <img src="ct1.png" alt="Screen 1">
+                <img src="ct2.png" alt="Screen 2">
+                <img src="ct3.png" alt="Screen 3">
+                <img src="ct4.png" alt="Screen 4">
+                <img src="ct5.png" alt="Screen 5">
+            </div>
+            <p>Cinema Ticketing System </p>
+        </div>
+    </div>
+
+
+    <button id="theme-toggle" title="Toggle Light/Dark Mode">
+        ☀️
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.2.6/gsap.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

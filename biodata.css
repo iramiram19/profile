@@ -1,0 +1,272 @@
+/* Enable scrolling for the biodata page, overriding the main style.css rule */
+html,
+body {
+    overflow: auto !important;
+}
+
+body {
+    min-height: 100vh;
+    padding-top: 60px; /* Space for the fixed dashboard */
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* --- MAIN LAYOUT --- */
+
+.biodata-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px 40px;
+    background-color: transparent;
+}
+
+/* Section Styling */
+.content-section {
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+/* General Lists */
+.content-section p, .content-section li {
+    line-height: 1.6;
+    font-size: 1em;
+}
+
+.simple-list {
+    list-style-type: '— ';
+    padding-left: 20px;
+}
+
+/* --- 1. HEADER SECTION FIXES --- */
+
+.header-section {
+    display: flex;
+    flex-wrap: nowrap; 
+    background-color: #55787f; /* Teal/Blue color from image */
+    color: white; 
+    margin-bottom: 30px;
+}
+
+.light-mode .header-section {
+    background-color: #81a8b1;
+    color: black;
+}
+
+.profile-image {
+    flex-shrink: 0; 
+    width: 35%;
+    max-height: 300px;
+    overflow: hidden;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.core-details {
+    flex-shrink: 0; 
+    width: 65%;
+    padding: 20px 30px 20px 30px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.core-details h1 {
+    font-size: 2.2em;
+    font-weight: bold;
+    margin: 0; 
+    padding-bottom: 15px; 
+    color: inherit;
+    mix-blend-mode: normal; 
+}
+
+.meta-list {
+    margin-top: 0;
+}
+
+.meta-list p {
+    margin: 2px 0; 
+    font-size: 0.95em;
+    display: flex;
+    line-height: 1.4;
+}
+
+.meta-list span {
+    font-weight: bold;
+    min-width: 120px;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+/* --- 2. SKILLS & TOOLS (Family Section Equivalent) --- */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.skill-category h3 {
+    font-size: 1.1em;
+    margin-bottom: 5px;
+    color: #38b000;
+}
+
+.skill-category p {
+    margin: 0;
+}
+
+/* --- 3. INTERESTS (Contact Section Equivalent) --- */
+
+.interests-list p {
+    background-color: #222; 
+    padding: 15px 20px;
+    border-radius: 5px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.light-mode .interests-list p {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+/* --- TIMETABLE STYLES --- */
+
+.timetable-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.95em;
+    text-align: left;
+}
+
+.timetable-table th {
+    background-color: #38b000; /* Green header background */
+    color: white;
+    padding: 10px;
+    font-weight: 700;
+    border: 1px solid #38b000;
+}
+
+.timetable-table td {
+    padding: 10px;
+    border: 1px solid #444; /* Dark mode border */
+    vertical-align: top;
+}
+
+.timetable-table tbody tr:nth-child(odd) {
+    background-color: #2a2a2a; /* Stripe background for readability in Dark Mode */
+}
+
+.timetable-table td.free-day {
+    text-align: center;
+    font-style: italic;
+    background-color: #4a4a4a !important;
+    color: #ccc;
+    font-weight: 600;
+}
+
+/* Light Mode Timetable adjustments */
+.light-mode .timetable-table td {
+    border: 1px solid #ddd;
+}
+
+.light-mode .timetable-table tbody tr:nth-child(odd) {
+    background-color: #f0f0f0; 
+}
+
+.light-mode .timetable-table tbody tr:nth-child(even) {
+    background-color: white; 
+}
+
+.light-mode .timetable-table td.free-day {
+    background-color: #e0f8e0 !important; /* Very light green for free day */
+    color: #333;
+}
+
+/* --- MEDIA QUERIES for Responsiveness --- */
+@media (max-width: 768px) {
+    .header-section {
+        flex-wrap: wrap; 
+        flex-direction: column;
+    }
+    .profile-image,
+    .core-details {
+        width: 100%;
+        max-height: none;
+    }
+    .profile-image {
+        height: 200px;
+    }
+    .core-details {
+        padding: 10px 20px; 
+    }
+    .core-details h1 {
+        font-size: 1.8em;
+        margin: 0; 
+        padding-bottom: 10px;
+    }
+    .meta-list p {
+        flex-direction: column;
+    }
+    .meta-list span {
+        min-width: 0;
+        margin-right: 0;
+        font-weight: normal;
+        font-size: 0.9em;
+        opacity: 0.7;
+    }
+    /* Timetable adjustments for small screens */
+    .timetable-table, .timetable-table tbody, .timetable-table tr, .timetable-table td {
+        display: block;
+        width: 100%;
+    }
+    .timetable-table thead {
+        display: none; /* Hide header on small screens */
+    }
+    .timetable-table tr {
+        margin-bottom: 15px;
+        border: 1px solid #555;
+        border-radius: 5px;
+    }
+    .timetable-table td {
+        border: none;
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+    }
+    .timetable-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+        color: #38b000;
+    }
+    .timetable-table td:first-child {
+        text-align: center;
+        background-color: #38b000 !important;
+        color: white;
+    }
+    .timetable-table td:first-child::before {
+        content: "";
+    }
+    .timetable-table td[rowspan] {
+        border-bottom: 1px solid #555;
+    }
+}

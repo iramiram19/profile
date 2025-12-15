@@ -1,0 +1,300 @@
+html,
+body {
+    overflow: auto !important;
+}
+
+body {
+    min-height: 100vh;
+    padding-top: 60px; /* Space for the fixed dashboard */
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* --- MAIN LAYOUT --- */
+
+.portfolio-container {
+    max-width: 1200px;
+    margin: 80px auto 40px; 
+    padding: 0 20px 40px;
+}
+
+.page-title {
+    font-size: 2.2em;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 60px; 
+    color: var(--primary-color);
+}
+
+/* --- PROJECTS GRID --- */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 20px; 
+}
+
+.project-card {
+    background: #1e1e1e;
+    color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.light-mode .project-card {
+    background: #f5f5f5;
+    color: #333;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Project Image */
+.project-image-container {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background-color: #333;
+}
+
+.project-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.3s;
+}
+
+.project-card:hover .project-image-container img {
+    opacity: 0.8;
+}
+
+/* Project Details */
+.project-details {
+    padding: 20px;
+}
+
+.project-details h3 {
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.project-tag {
+    display: inline-block;
+    background: #38b000;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    margin-bottom: 15px;
+}
+
+.project-details p {
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.project-link {
+    color: #38b000;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.project-link:hover {
+    color: #2b8000;
+}
+
+/* --- ADOBE ANIMATION --- */
+
+.animation-showcase {
+
+    margin-top: 60px;
+
+    padding: 20px 0;
+
+    text-align: center; /* Fallback for inline elements */
+
+    
+
+    /* Using Flexbox to center the content */
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+}
+
+.animation-title {
+
+    font-size: 1.8em;
+
+    margin-bottom: 25px;
+
+    color: var(--primary-color);
+
+}
+
+
+
+.animation-embed {
+
+    /* Use margin auto on the container */
+
+    margin: 0 auto; 
+
+    /* Max width to keep it neat */
+
+    max-width: 739px;
+
+
+
+.project-link:hover {
+
+    color: #2b8000;
+
+}
+
+
+
+/* Active link in navigation */
+
+.dashboard ul li a.active-nav {
+
+    border-bottom: 2px solid var(--primary-color);
+
+}
+}
+
+/* --- UNIVERSITY EVENTS --- */
+
+.events-section {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #444; /* Separator line */
+}
+
+.light-mode .events-section {
+    border-top: 1px solid #ddd;
+}
+
+.section-title {
+    font-size: 1.8em;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+.events-grid {
+    display: grid;
+    /* 5 columns on large screens */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.events-grid img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 5px;
+    opacity: 0.8;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.events-grid img:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* --- PURE CSS LIGHTBOX/MODAL STYLES (The "Pop Out" effect) --- */
+
+.lightbox-modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.9); /* Dark overlay */
+    z-index: 1000;
+    pointer-events: none; /* Allows clicks/scrolling under the inactive modal */
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Show the modal when its :target pseudo-class is active (when #modal-name is in the URL) */
+.lightbox-modal:target {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    width: 90%;
+    max-width: 800px;
+    padding: 30px;
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 2em;
+    font-weight: bold;
+    color: #aaa;
+    text-decoration: none;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.modal-close:hover {
+    color: var(--primary-color);
+}
+
+.modal-content h3 {
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.light-mode .modal-content h3 {
+    border-bottom: 1px solid #ddd;
+}
+
+.modal-gallery {
+    display: grid;
+    /* 5 columns for the 5 images */
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.modal-gallery img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #555;
+}
+
+/* Active link in navigation */
+.dashboard ul li a.active-nav {
+    border-bottom: 2px solid var(--primary-color);
+}
