@@ -84,10 +84,6 @@ body {
     font-size: 4em;
 }
 
-.placeholder-jet {
-    background: linear-gradient(135deg, #0f1c3a, #3a6ea5);
-}
-
 .placeholder-darktide {
     background: linear-gradient(135deg, #071416, #1f4a46);
 }
