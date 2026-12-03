@@ -74,6 +74,32 @@ body {
     opacity: 0.8;
 }
 
+/* Cover for projects that don't have screenshots yet */
+.project-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4em;
+}
+
+.placeholder-jet {
+    background: linear-gradient(135deg, #0f1c3a, #3a6ea5);
+}
+
+.placeholder-darktide {
+    background: linear-gradient(135deg, #071416, #1f4a46);
+}
+
+.placeholder-ar {
+    background: linear-gradient(135deg, #3b1f0e, #a0612b);
+}
+
+.placeholder-animation {
+    background: linear-gradient(135deg, #2a1040, #7b3fa0);
+}
+
 /* Project Details */
 .project-details {
     padding: 20px;
@@ -109,69 +135,6 @@ body {
 
 .project-link:hover {
     color: #2b8000;
-}
-
-/* --- ADOBE ANIMATION --- */
-
-.animation-showcase {
-
-    margin-top: 60px;
-
-    padding: 20px 0;
-
-    text-align: center; /* Fallback for inline elements */
-
-    
-
-    /* Using Flexbox to center the content */
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: center;
-
-}
-
-.animation-title {
-
-    font-size: 1.8em;
-
-    margin-bottom: 25px;
-
-    color: var(--primary-color);
-
-}
-
-
-
-.animation-embed {
-
-    /* Use margin auto on the container */
-
-    margin: 0 auto; 
-
-    /* Max width to keep it neat */
-
-    max-width: 739px;
-
-
-
-.project-link:hover {
-
-    color: #2b8000;
-
-}
-
-
-
-/* Active link in navigation */
-
-.dashboard ul li a.active-nav {
-
-    border-bottom: 2px solid var(--primary-color);
-
-}
 }
 
 /* --- UNIVERSITY EVENTS --- */

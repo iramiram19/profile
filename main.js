@@ -3,9 +3,9 @@ const main = document.getElementById('main');
 let parts = [];
 
 let images = [
-    "1.png",
-    "2.png",
-    "3.png"
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
 ];
 let current = 0;
 let playing = false;
