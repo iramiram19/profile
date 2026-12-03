@@ -9,6 +9,8 @@
     --border-color: white;
     --link-color: rgba(227, 227, 227, 0.78);
     --overlay-blend: overlay;
+    /* Height of the fixed top bar; pages pad their content by this much */
+    --nav-height: 64px;
 }
 
 .light-mode {
@@ -54,19 +56,22 @@ body {
     list-style: none;
     display: flex;
     justify-content: center;
-    padding: 10px 0;
+    align-items: center;
+    height: var(--nav-height);
+    padding: 0;
     margin: 0;
 }
 
 .dashboard ul li {
-    margin: 0 20px;
+    margin: 0 28px;
 }
 
 .dashboard ul li a {
     color: var(--primary-color);
     text-decoration: none;
     font-weight: 500;
-    font-size: 1em;
+    font-size: 1.25em;
+    padding: 6px 2px;
     transition: 0.3s;
     border-bottom: 2px solid transparent;
 }
@@ -81,6 +86,14 @@ body {
 
 /* --- MOBILE NAVIGATION FIX --- */
 @media (max-width: 768px) {
+    :root {
+        --nav-height: 56px;
+    }
+
+    .dashboard ul li a {
+        font-size: 1.1em;
+    }
+
     .dashboard ul {
         /* Align items to the start when they are not centered */
         justify-content: flex-start; 
@@ -94,7 +107,7 @@ body {
 
     .dashboard ul li {
         /* Reduce margins for smaller screens */
-        margin: 0 10px; 
+        margin: 0 14px;
         /* Ensure each item takes only the space it needs */
         flex-shrink: 0; 
     }

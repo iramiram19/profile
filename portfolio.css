@@ -5,7 +5,7 @@ body {
 
 body {
     min-height: 100vh;
-    padding-top: 60px; /* Space for the fixed dashboard */
+    padding-top: var(--nav-height); /* Space for the fixed dashboard */
     background-color: var(--secondary-color);
     color: var(--primary-color);
 }
@@ -184,12 +184,14 @@ body {
     z-index: 1000;
     pointer-events: none; /* Allows clicks/scrolling under the inactive modal */
     opacity: 0;
-    transition: opacity 0.3s ease-in-out;
+    visibility: hidden; /* Keeps closed galleries out of keyboard Tab order */
+    transition: opacity 0.3s ease-in-out, visibility 0.3s;
 }
 
 /* Show the modal when its :target pseudo-class is active (when #modal-name is in the URL) */
 .lightbox-modal:target {
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
 }
 
@@ -256,4 +258,155 @@ body {
 /* Active link in navigation */
 .dashboard ul li a.active-nav {
     border-bottom: 2px solid var(--primary-color);
+}
+
+/* --- FULL-SCREEN PHOTO VIEWER (lightbox.js) --- */
+
+.modal-gallery img,
+.events-grid img {
+    cursor: zoom-in;
+}
+
+.modal-gallery img:hover {
+    border-color: #38b000;
+}
+
+/* Stop the page scrolling behind the viewer */
+.viewer-open,
+.viewer-open body {
+    overflow: hidden !important;
+}
+
+.photo-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.98);
+}
+
+.photo-viewer[hidden] {
+    display: none;
+}
+
+.viewer-figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 84vw;
+}
+
+.viewer-img {
+    display: block;
+    max-width: 84vw;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+.viewer-img.from-right {
+    animation: viewer-from-right 0.3s ease-out;
+}
+
+.viewer-img.from-left {
+    animation: viewer-from-left 0.3s ease-out;
+}
+
+@keyframes viewer-from-right {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes viewer-from-left {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.viewer-caption {
+    color: #ddd;
+    font-size: 0.95em;
+    text-align: center;
+}
+
+.viewer-caption:empty {
+    display: none;
+}
+
+.viewer-counter {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #aaa;
+    font-size: 0.95em;
+}
+
+.photo-viewer button {
+    cursor: pointer;
+    border: none;
+    color: white;
+    background: rgba(255, 255, 255, 0.12);
+    transition: background 0.2s;
+}
+
+.photo-viewer button:hover,
+.photo-viewer button:focus-visible {
+    background: rgba(56, 176, 0, 0.85);
+}
+
+.viewer-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    font-size: 2.4em;
+    line-height: 1;
+    padding-bottom: 6px;
+}
+
+.viewer-prev {
+    left: 24px;
+}
+
+.viewer-next {
+    right: 24px;
+}
+
+.viewer-close {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 1.8em;
+    line-height: 1;
+}
+
+@media (max-width: 768px) {
+    .viewer-img,
+    .viewer-figure {
+        max-width: 94vw;
+    }
+
+    .viewer-nav {
+        top: auto;
+        bottom: 12px;
+        transform: none;
+        width: 46px;
+        height: 46px;
+        font-size: 2em;
+    }
+
+    .viewer-counter {
+        bottom: 26px;
+    }
 }

@@ -6,7 +6,7 @@ body {
 
 body {
     min-height: 100vh;
-    padding-top: 60px; /* Space for the fixed dashboard */
+    padding-top: var(--nav-height); /* Space for the fixed dashboard */
     background-color: var(--secondary-color);
     color: var(--primary-color);
 }
